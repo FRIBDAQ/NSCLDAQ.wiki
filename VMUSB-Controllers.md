@@ -8,7 +8,7 @@
 | ARIS | 2a, 3a | 61510a09 | vmeusb_062621_atm.bin | Issue with 2sec-periodic readout, no end event signal |
 | DetLab | 2 | 3d000a00 | ... | Issue with periodic readout affecting VME scalers |
 
-### Stack delay change in the new firmware `61510a09` and `61514a09`
+### Stack delay change in the new firmware `61510a09` and the old firmware `3d000a00`
 - The delay used in NSCLDAQ stack with `-delay value` option has been corrected as the manufacturer's manual says.
 - `-delay value` in the new firmware is **a trigger delay**. So, when a trigger goes in, a busy signal is emitted after the `value` us.
 - To make it behave as in the old firmware, use the stack element [delay](https://docs.nscl.msu.edu/daq/newsite/nscldaq-12.0/r84250.html).
