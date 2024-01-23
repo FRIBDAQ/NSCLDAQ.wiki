@@ -11,7 +11,7 @@
 ### Stack delay change in the new firmware `61510a09` and the old firmware `3d000a00`
 - The delay used in NSCLDAQ stack with `-delay value` option has been corrected as the manufacturer's manual says.
 - `-delay value` in the new firmware is **a trigger delay**. So, when a trigger goes in, a busy signal is emitted after the `value` us.
-- To make it behave as in the old firmware, use the stack element [delay](https://docs.nscl.msu.edu/daq/newsite/nscldaq-12.0/r84250.html).
+- To make it behave as in the old firmware, use the stack element [delay](https://docs.nscl.msu.edu/daq/newsite/nscldaq-12.0/r92105.html).
 - `delay` component takes a delay value in 200 ns unit.
 
    So, the following example gives 20 us of delay before processing stack while emitting a busy signal with a width of 20 us + stack processing time.
@@ -29,4 +29,4 @@
 ### Known Issues
 
 - `3d000a00`: Clock for scaler stack has constant offset by 5% resulting in 5% more counts.
-- `61510a09` (confirmed rev2a-3a) and `61514a09` (rev4): Saler stack with 2 second period breaks the DAQ.
+- `61510a09` (confirmed rev2a-3a) and `61514a09` (rev4): Scaler stack with 2 second period breaks the DAQ.
