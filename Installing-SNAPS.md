@@ -51,7 +51,7 @@ First step is to unwrap the squashfs file into a directory tree.  To do that
 we need a container or a system with squashfs-tools installed.  I built one
 at https://hub.docker.com/repository/docker/rfoxnscl/unsquash/general
 
-The singularity image is installed at /scratch/unsquash.img
+The singularity image is installed on our dev system; genesis at /scratch/unsquash.img
 
 Start that image with the bindings you need to see the unwrapped tarball.  Use
 unsquashfs to unwrap the .snap for example
