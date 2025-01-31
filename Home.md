@@ -5,7 +5,7 @@ Use the menu below to navigate to different sections:
 * **FERS with FRIBDAQ**
     - [FERS Documentation](FERS-documentation.md)
 * **SRS**
-    - [Run SRS FRIBDAQ](Run-SRS-FRIBDAQ.md)
+    - [Run SRS FRIBDAQ](Run-SRS-FRIBDAQ)
     - [How Works SRS FRIBDAQ](How-work-SRS-FRIBDAQ.md)
 * **SNAPS at FRIB**
     - [Installing SNAPS](Installing-SNAPS.md)
