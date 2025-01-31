@@ -6,9 +6,7 @@ Use the menu below to navigate to different sections:
     - [FERS Documentation](FERS-documentation.md)
 * **SRS**
     - [Run SRS FRIBDAQ](Run-SRS-FRIBDAQ.md)
-    - [How Work SRS FRIBDAQ](How-work-SRS-FRIBDAQ.md)
-    - [S800 Drift Chamber](S800-DC.md)
-    - [SRS SpecTcl](SRS-SpecTcl.md)
+    - [How Works SRS FRIBDAQ](How-work-SRS-FRIBDAQ.md)
 * **SNAPS at FRIB**
     - [Installing SNAPS](Installing-SNAPS.md)
 * **Special FRIBDAQ setups**

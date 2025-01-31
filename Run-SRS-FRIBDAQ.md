@@ -1,9 +1,9 @@
 <a id="toTop"></a> 
-This document outlines how to run the FRIBDAQ for a default SRS system. The SRS system considered here consists of one crate with one FEC (version?) with one hybrid (Spartan-X?). 
+This document outlines how to run the FRIBDAQ for a default SRS system. The SRS system considered here consists of one crate with one FEC with one hybrid. 
 
-The first version of FRIBDAQ with the SRS readout is 12.1-pre1 and requires to have the SRS slow control software with special features. 
+The considered FRIBDAQ version with the SRS readout is 12.1-001, in FRIB bullseye container, and requires to have the SRS slow control software with special features. 
 
-Here are different sections to help you set up the SRS FRIBDAQ:
+Here are different sections to help the reader configure the SRS FRIBDAQ:
 - [SRS Slow Control Installation](#slow-control-installation)
 - [Directory Structure with DAQ codes](#directory-structure)
 - [Settings and ReadoutCallouts](#settings-readoutcallouts)
@@ -19,7 +19,7 @@ Here are different sections to help you set up the SRS FRIBDAQ:
 <a id="slow-control-installation"></a>
 <br>
 
-The SRS control software is the interface to the electronics, it is used for configuration, sending control commands (start/stop) and performing calibrations. The original version was developed with the support of the RD51 collaboration at CERN. Modifications have been added to enable control of the slow control system by external software.
+The SRS control software is the interface to the electronics, it is used for configuration, sending control commands (start/stop) and performing calibrations. The original version was developed with the support of the RD51 collaboration at CERN. Modifications have been added to enable external trigger and the control of the slow control system by external software.
 
 1) Clone the version compatible with FRIBDAQ (branch *frib* of the git repository https://github.com/FRIBDAQ/vmmsc.git):<br>
 `git clone -b frib https://github.com/FRIBDAQ/vmmsc.git vmmsc`
@@ -42,7 +42,7 @@ Note: Although Wireshark is very useful for diagnostics, it is not required to r
 <a id="directory-structure"></a>
 <br>
 
-In addition to the standard FRIBDAQ TCL files needed (*.settings.tcl* and *ReadoutCallouts.tcl*), bash scripts are used to run the Readout program in a singularity/apptainer shell with appropriate bindings. These scripts are named here *bustercmd.sh* and *startrdo.sh*. The configuration file to be used by the SRS slow control is named here *myConfig.json*. One can also provide the channels map file if needed, named here *mapFile.txt*.<br>
+In addition to the standard FRIBDAQ TCL files needed (*.settings.tcl* and *ReadoutCallouts.tcl*), bash scripts are used to run the Readout program in a singularity/apptainer shell with appropriate bindings. These scripts are named here *bullseyecmd.sh* and *startrdo.sh*. The configuration file to be used by the SRS slow control is named here *myConfig.json*. One can also provide the channels map file if needed, named here *mapFile.txt*.<br>
 
 As a suggestion, in a standard experiment account, the mentionned files can be organized like this:
 
@@ -61,7 +61,7 @@ As a suggestion, in a standard experiment account, the mentionned files can be o
 │           └──  <a href="#configSRS">myConfig.json</a>
 └── Scripts                     
     ├── <a href="#startrdo">startrdo.sh</a>
-    └── <a href="#bustercmd">bustercmd.sh</a>
+    └── <a href="#bullseyecmd">bullseyecmd.sh</a>
 </pre>
 
 [Go to top](#toTop)
@@ -72,14 +72,14 @@ As a suggestion, in a standard experiment account, the mentionned files can be o
 
 ## Settings:
 
-The source provider for SRS Readout is SSHPipe. One should know two parameters specific to SRS Readout: *configFile* and *daqPort*, more information is given in [How Work SRS FRIBDAQ](How-work-SRS-FRIBDAQ.md). For standard usage only the configuration file to be used by the SRS slow control and the Readout should be provided with its absolute path. The ring name and sourceid (--ring and --sourceid) should not be provided in parameters as the Readout will automatically assign names and sourceids for SRS, see details in [How Work SRS FRIBDAQ](How-work-SRS-FRIBDAQ.md). However, in the following example, the id for the ReadoutGUI `sourceid 0` does not interfere with the SRS Readout and can be set to a desired value.
+The source provider for SRS Readout is SSHPipe. One should know three parameters specific to SRS Readout: *configFile*, *daqPort* and *map*. For standard usage only the configuration file to be used by the SRS slow control and the Readout should be provided with its absolute path. The *daqPort* is by default 6006 but can be set to another udp port, which can be useful e.g. for debugging. *map* parameter followed by absolute path to a channel map file will set the map with the specified file. The ring name and sourceid (--ring and --sourceid) should not be provided in parameters as the Readout will automatically assign names and sourceids for SRS, see details in [How Work SRS FRIBDAQ](How-work-SRS-FRIBDAQ.md). However, in the following example, the id for the ReadoutGUI `sourceid 0` does not interfere with the SRS Readout and can be set to a desired value.
 
 <a id="settings"></a> 
 <details>
   <summary>.settings.tcl</summary>
 
   ```tcl
-  set EventLogger /usr/opt/nscldaq/12.1-pre1/bin/eventlog
+  set EventLogger /usr/opt/nscldaq/12.1-001/bin/eventlog
   set EventLoggerRing tcp://localhost/fecB
   set EventLogUseNsrcsFlag 1
   set EventLogAdditionalSources 0
@@ -92,7 +92,7 @@ The source provider for SRS Readout is SSHPipe. One should know two parameters s
   set recording 0
   set timedRun 0
   set duration 30
-  set dataSources {{host spdaqXX parameters {configFile /user/eXXXXX/SRS/vmmsc/configs/myConfig.json} path /usr/opt/nscldaq/12.1-pre1/bin/SRSReadout provider SSHPipe sourceid 0 wdir /usr/opt/nscldaq/12.1-pre1/bin}}
+  set dataSources {{host spdaqXX parameters {configFile /user/eXXXXX/SRS/vmmsc/configs/myConfig.json} path /usr/opt/nscldaq/12.1-001/bin/SRSReadout provider SSHPipe sourceid 0 wdir /usr/opt/nscldaq/12.1-001/bin}}
   set segmentsize 1000000
   ```
 </details>
@@ -101,7 +101,7 @@ The source provider for SRS Readout is SSHPipe. One should know two parameters s
 
 ## ReadoutCallouts:
 
-Although it is possible to run FRIBDAQ SRS Readout without the event builder (e.g. without using *ReadoutCallouts.tcl* file), it is not recommended for the two following reasons. The event builder should be used when the system has more than one FEC, in that case the time ordering feature of the event builder sorts the hits. In addition, by setting the event builder time window (`glomdt`) the hits can be time clustered, even for one FEC system. For more details refer to [How Work SRS FRIBDAQ](How-work-SRS-FRIBDAQ.md). 
+Although it is possible to run FRIBDAQ SRS Readout without the event builder (e.g. without using *ReadoutCallouts.tcl* file), it is not recommended for the following reasons. The event builder should be used when the system has more than one FEC, in that case the time ordering feature of the event builder sorts the hits from different FECs. Similarly when the SRS events need to be correlated with events from other sources. For more details refer to [How Work SRS FRIBDAQ](How-work-SRS-FRIBDAQ.md). 
 
 <a id="rcSRS"></a> 
 <details>
@@ -133,7 +133,7 @@ Although it is possible to run FRIBDAQ SRS Readout without the event builder (e.
 <a id="config-file"></a>
 <br>
 
-The SRS slow control configuration file provided as a parameter of the SRS Readout (<a href="#settings">.settings.tcl</a>) needs to have the correct FEC id (field *"fec":*). For a stand alone usage of the slow control it doesn't matter which FEC id is defined in the configuration file, but this matters when the configuration file is also used for the SRS Readout, more information at [How Work SRS FRIBDAQ](How-work-SRS-FRIBDAQ.md). Two other important parameters for the SRS Readout that cannot be set while taking data are the external clock/trigger modes (fields *"ext_tsclk_on":* and *"trgin_on":*). If modifications must be made to the parameters mentioned here, the ReadoutGUI must be restarted.
+The SRS slow control configuration file provided as a parameter of the SRS Readout (<a href="#settings">.settings.tcl</a>) needs to have the correct FEC id (field *"fec":*). For a stand alone usage of the slow control, the FEC id set in the configuration file may not matter, but it does when the configuration file is also used for the SRS Readout, more information at [How Work SRS FRIBDAQ](How-work-SRS-FRIBDAQ.md). Two other important parameters for the SRS Readout that cannot be set while taking data are the external clock/trigger modes (fields *"ext_tsclk_on":* and *"trgin_on":*). If modifications must be made to the parameters mentioned here, the ReadoutGUI must be restarted.
 
 <a id="configSRS"></a> 
 <details>
@@ -1880,22 +1880,24 @@ The SRS slow control configuration file provided as a parameter of the SRS Reado
 <a id="map-file"></a>
 <br>
 
-If necessary, one can pass the absolute path to a map file to the SRS Readout. This will cause the mapped channel, in addition to the raw channel, to be written to the data. The expected format of the map file is four columns: fecId vmmId channelRaw channelMapped. Note that for some applications (e.g. S800 drift chamber) the channels map is already coded in the SRS Readout. 
+If necessary, one can pass the absolute path to a channels map file to the SRS Readout. The expected format of the map file is four columns: fecId vmmId channelRaw channelMapped. Note that for some applications (e.g. S800 drift chamber) the channels maps are already coded in the SRS Readout. 
+Current hard coded maps:
+ - dc1S800 or dc2S800 : if use only S800 DC1 or S800 DC2
+ - dc12S800 :  if use both S800 DC1 and DC2.
 <br>
-(As of 06/10/24, not yet fully available, to do: parse the map file path from the source parameters (.settings.tcl))
 
 [Go to top](#toTop)
 
 <!----------------------------------------------------------------------->
 # Scripts
 <a id="scripts"></a>
-<a id="bustercmd"></a> 
+<a id="bullseyecmd"></a> 
 <details>
-  <summary>bustercmd.sh</summary>
+  <summary>bullseyecmd.sh</summary>
 
   ```bash
   #!/bin/bash
-  export USROPT=/usr/opt/opt-buster
+  export USROPT=/usr/opt/opt-bullseye
 
   COMMON_BINDPOINTS="--bind /etc/timezone,${USROPT}:/usr/opt,/scratch,/mnt/misc/sw/indep,/mnt/misc/sw/x86_64/all,/usr/lib/x86_64-linux-gnu/modulecmd.tcl"
 
@@ -1919,7 +1921,7 @@ If necessary, one can pass the absolute path to a map file to the SRS Readout. T
   #        ~/.singularity_bindpoints.
   #
 
-  export SING_IMAGE=/usr/opt/nscl-buster.img
+  export SING_IMAGE=/usr/opt/nscl-bullseye.img
   echo ${USROPT}:/usr/opt > ~/.singularity_bindpoints
   echo /mnt/events/${USER} >> ~/.singularity_bindpoints
 
@@ -1971,7 +1973,7 @@ If necessary, one can pass the absolute path to a map file to the SRS Readout. T
 Before starting close any SRS slow control software *vmmsc* already connected to the SRS crate to be readout.
 
 * Open the SRS slow control. Go in the *build* directory where *vmmsc* is intalled, following the [directory structure](#directory-structure) it should be /user/eXXXXX/SRS/vmmsc/build, and return `./vmmdcs`. Nothing has to be done with the slow control. It is not needed to load manualy a configuration file as this file would be provided by the SRS Readout, nor initialize. 
-* Open the ReadoutGui. Go in the directory where the *ReadoutCallouts.tcl* is, following the [directory structure](#directory-structure) it should be /user/eXXXXX/SRS, and return `./bustercmd.sh ./startrdo.sh`.
+* Open the ReadoutGui. Go in the directory where the *ReadoutCallouts.tcl* is, following the [directory structure](#directory-structure) it should be /user/eXXXXX/SRS, and return `./bullseyecmd.sh ./startrdo.sh`.
 * Check the source parameters correspond to what is defined in the desired *.settings.tcl* file, check the event logger is parameterized as desired.
 * *Start* the ReadoutGui, check that no error is prompted and that the SRS slow control is initialized and that the status of all FEC/VMM is ready.
 * *Begin* a run.  
