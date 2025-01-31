@@ -3,15 +3,15 @@ Welcome to the NSCLDAQ wiki!
 Use the menu below to navigate to different sections:
 
 * **FERS with FRIBDAQ**
-    - [FERS Documentation](FERS-documentation.md)
+    - [FERS Documentation](FERS-documentation)
 * **SRS**
-    - [Run SRS FRIBDAQ](Run-SRS-FRIBDAQ.md)
-    - [How Works SRS FRIBDAQ](How-work-SRS-FRIBDAQ.md)
+    - [Run SRS FRIBDAQ](Run-SRS-FRIBDAQ)
+    - [How Works SRS FRIBDAQ](How-work-SRS-FRIBDAQ)
 * **SNAPS at FRIB**
-    - [Installing SNAPS](Installing-SNAPS.md)
+    - [Installing SNAPS](Installing-SNAPS)
 * **Special FRIBDAQ setups**
-    - [S800 LENDA GRETINA](S800---LENDA---Gretina.md)
+    - [S800 LENDA GRETINA](S800---LENDA---Gretina)
 * **Controllers**
-    - [VMUSB Controllers](VMUSB-Controllers.md)
+    - [VMUSB Controllers](VMUSB-Controllers)
 * **Containers**
-    - [Updating container images](Updating-container-images..md)
+    - [Updating container images](Updating-container-images.)

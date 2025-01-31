@@ -8,21 +8,21 @@ How the readout is organized:
 ```mermaid
 flowchart LR
     subgraph 1[FRIBDAQ Readout app.]
-    id1["<em>Interfaced by ReadoutGUI</em> \n - Tcp client \n - UdpBroker control commands"];
+    id1["<em>Interfaced by ReadoutGUI</em> <br> > Tcp client <br> > UdpBroker control commands"];
     end
     subgraph 2[Slow control]
-    id2["- SRS hardware interface \n - Tcp server"];
+    id2["> SRS hardware interface <br> > Tcp server"];
     end
     subgraph 3[FRIBDAQ upd broker]
-    id3["- Listen to SRS daq port \n - Parse udp datagram \n - Define hit \n - send single hit to sorter"];
+    id3["> Listen to SRS daq port <br> > Parse udp datagram <br> > Define hit <br> > send single hit to sorter"];
     end
     subgraph 4[FRIBDAQ sorter]
-    id4["- Group in time hits \n - Do sanity checks \n - Write grouped hits into ring buffer"];
+    id4["> Group in time hits <br> > Do sanity checks <br> > Write grouped hits into ring buffer"];
     end
     subgraph 5[FRIBDAQ pipeline]
     id5((fec10));
     id6((fec...));
-    id7["- Sort grouped hits from different FEC \n - Write built events into ring buffer"];
+    id7["> Sort grouped hits from different FEC <br> > Write built events into ring buffer"];
     id8((fecB));
     end
     style id1 text-align:left
