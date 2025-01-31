@@ -14,4 +14,4 @@ Use the menu below to navigate to different sections:
 * **Controllers**
     - [VMUSB Controllers](VMUSB-Controllers)
 * **Containers**
-    - [Updating container images](Updating-container-images)
+    - [Updating container images](Updating-container-images.)
