@@ -1,5 +1,5 @@
 | Location/Area | Board rev | Serial No. | Firmware | Filename | Comments |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- |
 | S800 | 3a | 61510a09 | ... | vmeusb_062621_atm.bin | - Issue with 2sec-periodic readout, no end event signal |
 |  | | |  |  | - One of S800 modules doesn't accept any new firmware then 3d000a00 |
 | Rea3 Diag | 3a | 61510a09 | ... | vmeusb_062621_atm.bin | Issue with 2sec-periodic readout, no end event signal |
