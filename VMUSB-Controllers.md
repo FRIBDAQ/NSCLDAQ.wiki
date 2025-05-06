@@ -1,13 +1,14 @@
-| Location/Area | Board rev | Firmware | Filename | Comments |
+| Location/Area | Board rev | Serial No. | Firmware | Filename | Comments |
 | --- | --- | --- | --- | --- |
-| S800 | 3a | 61510a09 | vmeusb_062621_atm.bin | - Issue with 2sec-periodic readout, no end event signal |
-|  | |  |  | - One of S800 modules doesn't accept any new firmware then 3d000a00 |
-| Rea3 Diag | 3a | 61510a09 | vmeusb_062621_atm.bin | Issue with 2sec-periodic readout, no end event signal |
-| HIRA Lab | 2a, 3 | 61510a09 | vmeusb_062621_atm.bin | Issue with 2sec-periodic readout, no end event signal |
-| Gamma Lab | 2, 3a | 3d000a00 | ... | Issue with periodic readout affecting VME scalers |
-| ARIS | 2a, 3a | 61510a09 | vmeusb_062621_atm.bin | Issue with 2sec-periodic readout, no end event signal |
-| DetLab | 2 | 3d000a00 | ... | Issue with periodic readout affecting VME scalers |
-| SDAQ | 3a | 61510a09 | ... | Trigger rate doesn't go up above ~250Hz |
+| S800 | 3a | 61510a09 | ... | vmeusb_062621_atm.bin | - Issue with 2sec-periodic readout, no end event signal |
+|  | | |  |  | - One of S800 modules doesn't accept any new firmware then 3d000a00 |
+| Rea3 Diag | 3a | 61510a09 | ... | vmeusb_062621_atm.bin | Issue with 2sec-periodic readout, no end event signal |
+| HIRA Lab | 2a, 3 | 61510a09 | ... | vmeusb_062621_atm.bin | Issue with 2sec-periodic readout, no end event signal |
+| Gamma Lab | 2, 3a | 3d000a00 | ... | ... | Issue with periodic readout affecting VME scalers |
+| ARIS | 2a, 3a | 61510a09 | ... | vmeusb_062621_atm.bin | Issue with 2sec-periodic readout, no end event signal |
+| DetLab | 2 | 3d000a00 | ... | ... | Issue with periodic readout affecting VME scalers |
+| SDAQ | 3a | 61510a09 | ... | ... | Trigger rate doesn't go up above ~250Hz |
+| MoNA | 3a | 1:61510a09, 2:3d000a00 | 0447 | vmeusb_0A00_031913.bin | Old firmware for proper CAEN V792 busy |
 
 ### Stack delay change in the new firmware `61510a09` and the old firmware `3d000a00`
 - The delay used in NSCLDAQ stack with `-delay value` option has been corrected as the manufacturer's manual says.
@@ -31,3 +32,4 @@
 
 - `3d000a00`: Clock for scaler stack has constant offset by 5% resulting in 5% more counts.
 - `61510a09` (confirmed rev2a-3a) and `61514a09` (rev4): Scaler stack with 2 second period breaks the DAQ.
+- `61510a09` (confirmed rev3a) and `61514a09` (rev4): Controller busy with CAEN v792 has fixed 4ms width.
