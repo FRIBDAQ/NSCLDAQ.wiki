@@ -13,5 +13,6 @@ Use the menu below to navigate to different sections:
     - [S800 LENDA GRETINA](S800---LENDA---Gretina)
 * **Controllers**
     - [VMUSB Controllers](VMUSB-Controllers)
+    - [VMUSB Workarounds](VMUSB-Firmware-Workarounds)
 * **Containers**
     - [Updating container images](Updating-container-images.)
