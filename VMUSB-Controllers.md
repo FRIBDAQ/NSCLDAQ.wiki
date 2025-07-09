@@ -32,4 +32,4 @@
 
 - `3d000a00`: Clock for scaler stack has constant offset by 5% resulting in 5% more counts.
 - `61510a09` (confirmed rev2a-3a) and `61514a09` (rev4): Scaler stack with 2 second period breaks the DAQ.
-- `61510a09` (confirmed rev3a) and `61514a09` (rev4): Controller busy with CAEN v792 has fixed 4ms width.
+- CAEN V792, V785, V775 modules fail to read properly with base addresses like 0x00xx0000.  Workaround is to not to use that range of base addresses. 
