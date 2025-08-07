@@ -8,6 +8,7 @@
 | ARIS | 2a, 3a | 61510a09 | ... | vmeusb_062621_atm.bin | Issue with 2sec-periodic readout, no end event signal |
 | DetLab | 2 | 3d000a00 | ... | ... | Issue with periodic readout affecting VME scalers |
 | SDAQ | 3a | 61510a09 | ... | ... | Trigger rate doesn't go up above ~250Hz |
+|  | 4 | ? | 0556 | ... | Trigger rate doesn't go up above ~250Hz |
 | MoNA | 3a | 1:61510a09, 2:3d000a00 | 0447 | vmeusb_0A00_031913.bin | Old firmware for proper CAEN V792 busy |
 
 ### Stack delay change in the new firmware `61510a09` and the old firmware `3d000a00`
