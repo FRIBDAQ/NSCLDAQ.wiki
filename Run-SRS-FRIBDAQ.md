@@ -1,3 +1,9 @@
+# FEC firmware
+| Firmware version| Note | 
+| --- | --- |
+| 24102200 | First production version of the external trigger support firmware |
+| 25082705 | Added buffer flush feature for low rate events (vmmsc tag: `for_25082705_firmware`) |
+
 <a id="toTop"></a> 
 This document outlines how to run the FRIBDAQ for a default SRS system. The SRS system considered here consists of one crate with one FEC with one hybrid. 
 
