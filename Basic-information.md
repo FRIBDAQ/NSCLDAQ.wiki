@@ -36,9 +36,14 @@
 ## FPGA (detailed)
 
 *Skeleton [[Github repository](https://github.com/spadi-alliance/AMANEQ-Skeleton)]
+
 *Streaming high-resolution TDC
-*23 ps accuracy TDC for continuous reading
+   - 23 ps accuracy TDC for continuous reading
+
 *Str-HRTDC Base [[Github repository](https://github.com/AMANEQ-official/StrHrTdcBase)]
+
 *Mezzanine Str-HRTDC [[Github repository](https://github.com/AMANEQ-official/MznStrHrTdc)]
+
 *Mikumari ClockRoot [[Github repository](https://github.com/AMANEQ-official/MikuClockPrim)]
+
 *Mikumari ClockHub [[Github repository](https://github.com/AMANEQ-official/MikuClockHub)]
