@@ -19,3 +19,22 @@ The SiTCP utility is not only the IP address of SiTCP (1 Gbps) used by AMANEQ LR
 ### Installing MPC tools
 
 There is a Windows version of the MPC writing tool for SiTCP / SiTCP-XG. Please refer to the Bee Beans Technology manual for installation instructions. However, even if it is installed, basically you just need to decompress the zip file. However, at the time of execution, security checks may be taken, such as whether it can really be executed. If you do not need to write the SiTCP-XG license file (mpcx file), you can use the SiTCP Utility (multi-platform beta version). This is compatible with Windows, MAC OS X, and Linux.
+
+## HUL Common Library
+
+[HUL Common Library](https://github.com/spadi-alliance/hul-common-lib) is Hadron Universal Logic (H UL) It is a library made based on the code developed to set and control the register of the board. Many programs that use SiTCP / SiTCP-XG's RBCP (Remote Bus Control Protocol, using UDP) are included in this library, and the AMANEQ body is currently You can also check the firmware version of and the status of MIKUMARI Link. In addition, AMANEQ Software uses the HUL Common Library (links to the library in Linux), and before installing AMANEQ Software You need to install this HUL Common Library.
+
+### Required packages
+
+To install hul-common-lib, you can use the git, cmake, make, and g++ commands. Therefore, you do not need a special package, and you can install the following standard development packages.
+  - Git-core
+  - gcc-c++
+  - cmake
+
+### Installation
+
+Please refer to the installation page of the official GitHub documentation. You can follow it from the installation for Users link on the official top page (README.md).
+
+## AMANEQ Software
+
+[AMANEQ Software](https://github.com/spadi-alliance/amaneq-soft) is a software package for AMANEQ LR-TDC, MIKUMARI Primary, MIKUMARI Hub and AMANEQ HR-TDC. AMANEQ Software uses HUL Common Library (links to the library in Linux), and before installing AMANEQ Software, You need to install HUL Common Library.
