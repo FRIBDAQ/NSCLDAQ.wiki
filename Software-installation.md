@@ -9,7 +9,7 @@ For standalone use with only one AMANEQ, there is no issue with the default MAC 
 If you want to change the IP address of AMANEQ (to be precise, the IP address of SiTCP / SiTCP-XG used in AMANEQ) from the default, use SiTCP Utility. The default IP of AMANEQ is as follows.
 
 | Firmware  | Communication Core | Default IP Address |
-| ------------- | ------------- |  |
+| ------------- | ------------- | ------------- |
 | Content Cell  | Content Cell  |  |
 | Content Cell  | Content Cell  |  |
 
