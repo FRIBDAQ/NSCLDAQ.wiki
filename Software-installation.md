@@ -10,8 +10,11 @@ If you want to change the IP address of AMANEQ (to be precise, the IP address of
 
 | Firmware  | Communication Core | Default IP Address |
 | ------------- | ------------- | ------------- |
-| Content Cell  | Content Cell  |  |
-| Content Cell  | Content Cell  |  |
+| MIKUMARI Primary  | SiTCP  | 192.168.10.16 |
+| MIKUMARI Hub Skeleton  | SiTCP  | 192.168.10.16 |
+| HR-TDC | SiTCP-XG | 192.168.10.10 |
+
+The SiTCP utility is not only the IP address of SiTCP (1 Gbps) used by AMANEQ LR-TDC, but also SiTCP-XG (10 G) used by AMANEQ HR-TDC. The IP address of bps) can also be changed. However, before changing the IP address, you need to write the mpc (for SiTCP) / mpcx (for SiTCP-XG) file with the MPC writing tool. ( If you don't mind the default MAC address, such as operating it alone, you should be able to change only the IP address without changing it from the default MAC address.)
 
 ### Installing MPC tools
 
