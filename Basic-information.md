@@ -25,7 +25,7 @@
 * If you really want to add an IO, there is a small mezzanine slot at the top that can connect 1 differential pair and a single AAA.
 
 **Master clock reception**
-*MIKUMARI link protocol*
+* MIKUMARI link protocol
 
 **Power supply**
 * DC 35V (can be lower than that)
