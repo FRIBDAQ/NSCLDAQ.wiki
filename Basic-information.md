@@ -39,10 +39,8 @@
 
 *Streaming high-resolution TDC
    - 23 ps accuracy TDC for continuous reading
-
-*Str-HRTDC Base [[Github repository](https://github.com/AMANEQ-official/StrHrTdcBase)]
-
-*Mezzanine Str-HRTDC [[Github repository](https://github.com/AMANEQ-official/MznStrHrTdc)]
+   - Str-HRTDC Base [[Github repository](https://github.com/AMANEQ-official/StrHrTdcBase)]
+   -Mezzanine Str-HRTDC [[Github repository](https://github.com/AMANEQ-official/MznStrHrTdc)]
 
 *Mikumari ClockRoot [[Github repository](https://github.com/AMANEQ-official/MikuClockPrim)]
 
