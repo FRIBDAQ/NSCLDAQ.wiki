@@ -8,18 +8,10 @@ If you use two or more AMANEQs in the same network, you must have different MAC 
 For standalone use with only one AMANEQ, there is no issue with the default MAC address. To flash the firmware, use the MPC write tool: it allows to write mpc /mpcx files with different MAC addresses to all AMANEQ. In SiTCP, mpc files are used, and mpcx files are used for SiTCP-XG. mpc / mpcx files are purchased from Bee Beans Technology or GND for a fee in the form of a SiTCP / SiTCP-XG license (please see [here](https://www.bbtech.co.jp/sitcplicense/)).
 If you want to change the IP address of AMANEQ (to be precise, the IP address of SiTCP / SiTCP-XG used in AMANEQ) from the default, use SiTCP Utility. The default IP of AMANEQ is as follows.
 
-| Firmware  | Communication Core | Default IP address |
-| ------------- | ------------- | |
-| Content Cell  | Content Cell  | |
-| Content Cell  | Content Cell  | |
-
-| Firmware | Communication core	| Default IP address |
-LR-TDC | | 
-MIKUMARI Primary | |
-MIKUMARI Hub | |
-skeleton | SiTCP |	192.168.10.16 |
-HR-TDC	| SiTCP-XG |	192.168.10.10 |
-
+| Firmware  | Communication Core | 
+| ------------- | ------------- | 
+| Content Cell  | Content Cell  | 
+| Content Cell  | Content Cell  | 
 
 ### Installing MPC tools
 
