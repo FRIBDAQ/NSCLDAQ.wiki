@@ -1,5 +1,8 @@
 # **AMANEQ**
 
+## Presentation
+[Tests at JPARC with MIKUMARI](https://docs.google.com/presentation/d/1J4Vy4CV_4S9wCLmB5wkGHCSfq85zgrc4/edit?usp=share_link&ouid=112300618020447268314&rtpof=true&sd=true)
+
 ## Board features
 
 **Board size**
