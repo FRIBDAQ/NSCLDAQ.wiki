@@ -1,6 +1,6 @@
-**AMANEQ# **
+# **AMANEQ**
 
-Board features
+## Board features
 
 **Board size**
 * VME 6U size (size only. There is no VME bus.)
