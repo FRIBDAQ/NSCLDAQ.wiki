@@ -47,5 +47,4 @@
 *Mikumari ClockHub [[Github repository](https://github.com/AMANEQ-official/MikuClockHub)]
 
 ## Software Installation
-
-    - [Software Installation](Software-installation )
+*[Software Installation](Software-installation)
