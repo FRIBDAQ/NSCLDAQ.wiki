@@ -17,4 +17,5 @@ Use the menu below to navigate to different sections:
 * **Containers**
     - [Updating container images](Updating-container-images.)
 * **MIKUMARI Timing Protocol**
+    - [Basic information](Basic-information)
     - [Documentation and Software](Documentation-and-software)
