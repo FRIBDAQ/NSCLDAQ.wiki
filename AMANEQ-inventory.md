@@ -5,7 +5,7 @@
 | AQ3 | AMANEQ V4 | 2F265BE89C | HrTDC T2 Attached |
 | AQ4 | AMANEQ V4 | 2F265BE8C4 | HrTDC T3 Attached |
 | AQ5 | AMANEQ V4 | 2F265BE8A6 | HrTDC T4 Attached |
-| AQ6 | AMANEQ V4 | 2F265BE8BA | HrTDC T4 Attached |
+| AQ6 | AMANEQ V4 | 2F265BE8BA | HrTDC T5 Attached |
 | T1  | HrTDC V1  | 2F265BC0FF | Attached to AQ2 |
 | T2  | HrTDC V1  | 2F265BC0D7 | Attached to AQ3 |
 | T3  | HrTDC V1  | 2F265BC0EB | Attached to AQ4 |
