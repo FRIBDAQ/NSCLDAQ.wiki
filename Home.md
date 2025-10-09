@@ -20,3 +20,4 @@ Use the menu below to navigate to different sections:
     - [AMANEQ inventory](AMANEQ-inventory)
     - [Basic information](Basic-information)
     - [Documentation and Software](Documentation-and-software)
+* [Building RUST servers](RustServerBuild)
