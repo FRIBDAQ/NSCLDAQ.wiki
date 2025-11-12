@@ -328,7 +328,7 @@ The base class also requires the verb that will execute the command ("adc" in th
 
 This section describes how to hook device support into the two framworks.
 
-#### Hooking device support into the VMUSBUReadout.
+#### Hooking device support into the VMUSBReadout.
 
 This involves editing the file main/usb/vmusb/daqconfig/CConfiguration.cpp. In the early days of VMUSBReadout, I was too stupid to realize that device commands were really pretty generic and each new device had its own command class (e.g. CADCCommand.cpp).   Eventually I wised up and the class CUserCommand was written (much like the mvlcgenerate's DeviceCommand class).  This section from the constructor implementation of CConfiguration.cpp shows how several device commands getting registered in the interpreter and configuration object:
 
@@ -341,3 +341,24 @@ This involves editing the file main/usb/vmusb/daqconfig/CConfiguration.cpp. In t
 ```
 As you can see, the constructor of CUserCommand takes a reference to the interpreter object, a reference to the configuration itself the command verb and an instance of the device driver class.
 
+#### Hooking device support into the mvlcgenerate program.
+
+The configuration and interpreter for mvlcgenerate are encapsulated in a base class called TCLConfigParser.  This holds the stack and modules as well.  Specifically, in order to support  variations in command sets, it does not register the commands.  It provides the  method initialize() which must be called after construction. This method, in turn calls the virtual method addExtensions which is supposed to install device support commands.
+This two phase initalization is done because constructor calls to virtual methods don't dispatch virtually but to the methods visible in the class being constructed.
+
+The actual concrete configuration parser is ```MVLCConfigParser``` its implementation is in ```main/mvlc/MVLCConfigParser.cpp```
+
+To hook in a new device
+
+1.  Add an include for its device support header
+2.  In MVLCCOnfigParser::addExtensions()  add a call to addExtension passing in a new instance to a device command for example:
+
+```c++
+void
+MVLCConfigParser::addExtensions() {
+    CTCLInterpreter& interp(*getInterpreter());
+... 
+    addExtension(new C785Command(interp, *this));
+...
+}
+```
