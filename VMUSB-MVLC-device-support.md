@@ -362,3 +362,125 @@ MVLCConfigParser::addExtensions() {
 ...
 }
 ```
+
+### A Container device: CCAENChain.{h,cpp}
+
+Container devices are devices that contain other devices.  The CAENChain, for example, contains several C785 objects and reads them out using a chained block transfer.   The only additional mechanics we need to look at for these devices is how to locate the devices contained by the container so they can be validated;
+*  The devices must have been defined 
+*  The devices must usually be of a specific type or set of types.
+
+We're not going to bother with the header and only look at how the device (not module) configuration is queried to validate modules. 
+In VMUSBReadout, the configuration is held in ```Globals::pConfig```, for mvlcgenerate, there is no global configuration pointer, instead,
+the parser object contains the device configuration.
+
+Let's first start by looking at the definition of the -modules option and its validator, then the validator itself and we'll make a detour into the device command as we'll see:
+
+```c++
+#ifdef MVLC_GENERATOR
+  m_pConfiguration->addParameter("-modules", CCAENChain::moduleChecker,
+      m_pParser, "");
+#else
+  m_pConfiguration->addParameter("-modules", CCAENChain::moduleChecker,
+                                 NULL, "");
+#endif
+```
+The key point is that adding a parameter to a configuration with the raw addParameter method allows one to specify a validator for the option.  This, in fact is how e.g. addIntegerParameter operates.  In this case the validator is one of our static methods, moduleChecker.  Validators can be given a parameter, in this case, m_pParser, a pointer to the mvlc parser object is used  for the mvlcgenerator case.  We'll see later how that got to be member data for CCAENChain.  
+
+Now let's look at the validator (moduleChecker). The entire function body is if-defed.  First let's look at the VMUSB branch of this:
+
+```c++
+bool
+CCAENChain::moduleChecker(string name, string value, void* arg) //(1)
+{
+#ifdef MVLC_GENERATOR
+ ...
+
+#else
+  int     argc;                 // Returns from Tcl_SplitList
+  const char**  argv;
+
+  // Validate the list and get the elements in argv:
+
+  int status = Tcl_SplitList(NULL, value.c_str(), &argc, &argv); //(2)
+  if (status != TCL_OK) {
+    return false;               // not a valid tcl list
+  }
+
+  // Check that we have enough elements to make a chain:
+
+  if (argc < 2) {               // Note that zero length lists can be legal!
+    Tcl_Free((char*)argv);
+    return false;
+  }
+  // Now iterate through the list elements and that each is a known C785.
+  // dynamic_cast is used to ensure the C785-edness of CReadoutModule
+  // pointers as it uses RTTI to ensure the cast is truly compatible.
+
+  CConfiguration* pConfiguration = Globals::pConfig;    //(3)
+
+
+  for (int i = 0; i < argc; i++) {
+    string moduleName        = argv[i];
+    CReadoutModule* pModule = pConfiguration->findAdc(moduleName);
+    if (!pModule || !dynamic_cast<C785*>(pModule->getHardwarePointer())) { // Not found, or not a C785. (4)
+      Tcl_Free((char*) argv);
+      return false;
+    }
+  }
+  // Control only gets here if all validations passed
+
+  Tcl_Free((char*)argv);
+#endif
+  return true;
+}
+```
+1. The validator is expected to return ```true``` if the parameter is valid and ```false``` if not.  The parmaeters are, in order, the name of the option being validated, the value proposed for its new value (in this case a list of module names) and finally an arbitrary parameter which, recall, is null for the VMUSBReadout case and a pointer to the TCLCOnfigParser for mvlcgenerate.
+2.  Tcl_SplitList is a Tcl library function that creates an argc argv pair for a Tcl list.  On success it returns TCL_OK, it can fail if the list is not well formatted.  argc is set to the number of list elements and argv is a dynamically allocated array of pointers to the list element strings (module names in our case).
+3.  Recall that the configuration, that is the set of modules and their names, are stored in CConfiguration object pointed to by Globals::pConfig.
+4.  In this loop, for each element of the module list, we attempt to find it in the configuration and, via a dynamic cast, determine if it is an C785 module.  Failure to find a module _or_ finding a module that is _not_ a C785* results in returning ```false``` indicating the validation failed.
+
+Next, we'll look at the mvlcgenerator branch.
+
+```c++
+bool
+CCAENChain::moduleChecker(string name, string value, void* arg)  //(1)
+{
+#ifdef MVLC_GENERATOR
+  TCLConfigParser* parser = reinterpret_cast<TCLConfigParser*>(arg); //(2)
+  CTCLObject moduleList;
+  auto interp = parser->getInterpreter();
+  moduleList.Bind(interp);
+
+  std::vector<CTCLObject> modules;
+  try {
+    moduleList = value;
+    modules = moduleList.getListElements();   //(3)
+  }
+  catch (...) {
+    return false;                        // Not a valid list format
+  }
+
+  for (auto module : modules) {
+    module.Bind(interp);
+    std::string moduleName = std::string(module);
+    auto pModule = parser->findDevice(moduleName);  // (4)
+
+    // It's bad if the module can't be found _or_ if the driver isn't a C785 object:
+
+    if (!pModule || !dynamic_cast<C785*>(pModule->getDriver())) {  //(5)
+      return false;
+    }
+  }
+
+
+#else
+...
+#endif
+  return true;
+}```
+
+1. In the MVLCGenerate case, the arg is a pointer to the TCLConfigParser that that contains the device configuration.  This has methods that are analagous to the methods in the VMUSB CConfiguration class.
+2. Since arg is passed as void* we need to reinterpret it as a pointer to TCLConfigParser to use it.
+3. This section of code converts the value proposed for -modules to a vector of strings. If the conversion fails, ```false``` is returned since getListElements will throw an exception.
+4. Module names are iterated over and if the configuration does not have a module, validation fails.  The configuration findDevice gives us a CReadoutModule which, if you'll recall, is an object that has a configuration and a driver instance.
+5. Once more if the driver instance is not a C785*, validation fails.
