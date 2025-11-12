@@ -14,6 +14,7 @@ Use the menu below to navigate to different sections:
 * **Controllers**
     - [VMUSB Controllers](VMUSB-Controllers)
     - [VMUSB Workarounds](VMUSB-Firmware-Workarounds)
+    - [Portable device support](VMUSB-MVLC-device-support)
 * **Containers**
     - [Updating container images](Updating-container-images.)
 * **MIKUMARI Timing Protocol**
