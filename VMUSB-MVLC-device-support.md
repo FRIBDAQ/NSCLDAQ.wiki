@@ -169,7 +169,175 @@ The notes below referr to the code at the comments of the form ```//(1)``` e.g.:
 8. This shows how to declare a command object for the mvlcgenerate environment.  The implementation of that class will be shown when we look at
 C785.cpp.
 
-#### The C785.h annotated
+#### The C785.cpp annotated
+
+In this section _parts_ of the C785.cpp implementation file will be annotated.  Again, comments like //(1) will be used to point at notes below the code fragments.  Not all of the file is annotated, only parts illustrative of specific differences between the VMUSBReadout  and the mvlcgenerate environments.
+
+##### Including headers:
+
+```c++
+#ifndef MVLC_GENERATOR  //(1)
+#include <config.h>
+#endif
+#include <C785.h>
+
+#include <CReadoutModule.h>
+#include <CVMUSB.h>      //(2)
+#include <CVMUSBReadoutList.h>
+
+#ifdef MVLC_GENERATOR   //(3)
+#include <XXUSBConfigurableObject.h>
+#endif
+```
+1. config.h is not needed or wanted by the mvlcgenerate environment.  It's probably harmless to include it but better to be minimal.
+2. Note how #include <> is used rather than #include "" to ensure the correct headers for the compilation environment are included.
+3. The MVLCgenerate needs the XXUSBConfigurableObject.h header.
+
+#### Creating the configuration
+
+The C785 handles several different sub-types of module, in the VMUSBReadout, it can read the device registers to determine the actual device type and very initialization depending on the actual module.  The mvlcgenerate program is not connected to the actual hardware so the device support requires help from the configuration file itself.  The MVLCGenerate environmetn defines a new enumerated parameter ```-type``` to take care of this:
+
+```c++
+// at global scope:
+#ifdef MVLC_GENERATOR
+static const char* typeEnum[] = {"adc", "qdc", "tdc"}; //(1)
+#endif
+...
+// In C785::onAttach:
+
+void
+#ifdef MVLC_GENERATOR
+C785::onAttach(XXUSB::CConfigurableObject& configuration)
+#else
+C785::onAttach(CReadoutModule& configuration)
+#endif
+{
+...
+ 
+#ifdef MVLC_GENERATOR
+  m_pConfiguration->addEnumParameter("-type", typeEnum, "adc");  //(2)
+#endif
+...
+}
+```
+First note how the signature of onAttach depends on the compilation environment.
+
+1. This conditional definition provides the valid values for the -type option; "adc", "qdc" or "tdc"
+2. If being compiled for mvlcgenerate, the addtional option -type is defined to be an enumerated type with the default value of "adc".
+
+#### Initialization:
+We factored out module type determination into a separate utility method called ```getModuleType``` it looks like this:
+
+```c++
+int
+C785::getModuleType(CVMUSB& controller, uint32_t base)
+{
+#ifdef MVLC_GENERATOR
+  std::string type = m_pConfiguration->cget("-type");       // Constrained by enum.
+  if (type == "adc") return 785;
+  if (type == "tdc") return 775;
+  if (type == "qdc") return 792;
+  return 0;                              // should not reach here... but this will error.
+#else
+  uint16_t basel, basem, baseh;
+
+  uint8_t initamod;
+  if (base & 0xff000000) {
+    initamod = initamod32;
+  }  else {
+    initamod = initamod24;
+  }
+  controller.vmeRead16(base + BoardIDLSB, initamod, &basel);
+  basel &= 0xff;                        // only the bottom byte matters.
+
+  controller.vmeRead16(base + BoardIDMSB, initamod, &basem);
+  basem &= 0xff;
+
+  controller.vmeRead16(base + BoardIDHSB, initamod, &baseh);
+  baseh &= 0xff;
+
+  return (basel | (basem << 8) | (baseh << 16));
+#endif
+}
+```
+
+The key thing to note is that if compiled for the mvlcgenerate program the -type option is interrogated, otherwise, the type is determined by reading the module device registers.
+
+#### Canonicals and cloing:
+Canonicals that are forbidden with mvlcgenerate (copy construction and cloning) are not implemented:
+
+```c++
+...
+
+#ifndef MVLC_GENERATOR               // THese canonicals don't get implemented for MVLC
+C785::C785(const C785& rhs) :
+  m_pConfiguration(0)
+{
+  if (rhs.m_pConfiguration) {
+    m_pConfiguration = new CReadoutModule(*(rhs.m_pConfiguration));
+  }
+}
+C785&
+C785::operator=(const C785& rhs) {
+  return *this;                 // Else infinite recursion loop.
+}
+#endif
+...
+#ifndef MVLC_GENERATOR
+/*!
+   Create a dynamically allocated copy of *this.
+*/
+CReadoutHardware*
+C785::clone() const
+{
+  return new C785(*this);
+}
+#endif
+...
+```
+#### The device command (mvlcgenerate)
+
+The device commnand for the VMUSBReadout is created when the device command is hooked into the interpreter.   For the mvlcgenerate a base class DeviceCommand supplies all of the command parsing and, with the exception of actually creating a new device support object, all of the command handling as this does not vary from device type to device type.  For the mvlcgenerate, device support is stored in CReadoutModule class which contains a driver instance and a configuration object.  The device command implementation therefore looks like this
+
+```c++
+C785Command::C785Command(CTCLInterpreter& interp, TCLConfigParser& parser) :
+  DeviceCommand(interp, "adc", parser) {}   //(1)
+
+C785Command::~C785Command() {}
+
+CReadoutModule*
+C785Command::createDevice(std::string name) { //(2)
+  auto dev = new C785;                     //(3)
+  auto result = new CReadoutModule;        //(4)
+  result->SetDriver(dev);                  //(5)
+
+  return result;
+}
+```
+1. The constructor often does not need to do anything except call the base class constructor.  The parameters for the constructor are:
+    *  The Tcl interpreter encapsulated in a CTCLInterpreter object,
+    *  The parser object.  We will see more of this when we look at container support.
+The base class also requires the verb that will execute the command ("adc" in this case).
+2. The device creation ```adc create name ...``` needs to know how to create the device itself.  It does this by calling the command's createDevice virtual method (this method is pure virtual in th base class.  The name of the module to be created is passed in but usually not needed.  The method is expected to create a CReadoutModule with an instance of the device support class installed as the driver.
+3.  Creates the new device support instance that will be associated with the device name.
+4. Creates a new CReadoutModule, which we will return after:
+5. setting the CReadoutModule's device driver.   Note that this will also cause the driver instance's OnAttach method to be called, allowing it set up its configuration options.
 
 
-#### How to hook the device into the two programs.
+### How to hook the device into the two programs.
+
+This section describes how to hook device support into the two framworks.
+
+#### Hooking device support into the VMUSBUReadout.
+
+This involves editing the file main/usb/vmusb/daqconfig/CConfiguration.cpp. In the early days of VMUSBReadout, I was too stupid to realize that device commands were really pretty generic and each new device had its own command class (e.g. CADCCommand.cpp).   Eventually I wised up and the class CUserCommand was written (much like the mvlcgenerate's DeviceCommand class).  This section from the constructor implementation of CConfiguration.cpp shows how several device commands getting registered in the interpreter and configuration object:
+
+```c++
+...
+  m_Commands.push_back(new CUserCommand(*m_pInterp, *this, "tdc1x90", new CV1x90));
+  m_Commands.push_back(new CUserCommand(*m_pInterp, *this, "v977", new CV977));
+  m_Commands.push_back(new CUserCommand(*m_pInterp, *this, "mase", new CMASE));
+...
+```
+As you can see, the constructor of CUserCommand takes a reference to the interpreter object, a reference to the configuration itself the command verb and an instance of the device driver class.
+
