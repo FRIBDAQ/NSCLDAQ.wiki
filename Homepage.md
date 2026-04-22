@@ -1,14 +1,34 @@
-[Home.md](https://github.com/user-attachments/files/26981797/Home.md)
-[_Footer.md](https://github.com/user-attachments/files/26981800/_Footer.md)
-[_Sidebar.md](https://github.com/user-attachments/files/26981801/_Sidebar.md)
-[Containerized-deployment.md](https://github.com/user-attachments/files/26981802/Containerized-deployment.md)
-[CutiePie.md](https://github.com/user-attachments/files/26981803/CutiePie.md)
-[DDAS.md](https://github.com/user-attachments/files/26981804/DDAS.md)
-[Download.md](https://github.com/user-attachments/files/26981805/Download.md)
-[FAQ.md](https://github.com/user-attachments/files/26981806/FAQ.md)
-[FRIBDAQ.md](https://github.com/user-attachments/files/26981807/FRIBDAQ.md)
-[README.md](https://github.com/user-attachments/files/26981809/README.md)
-[Reference.md](https://github.com/user-attachments/files/26981810/Reference.md)
-[Rustogrammer.md](https://github.com/user-attachments/files/26981811/Rustogrammer.md)
-[SpecTcl.md](https://github.com/user-attachments/files/26981812/SpecTcl.md)
-[Tutorials.md](https://github.com/user-attachments/files/26981813/Tutorials.md)
+FRIBDAQ (previously **NSCLDAQ**) is a winner of the SourceForge Community Choice award.
+
+---
+
+## Core packages
+
+| Package | What it does | Version |
+| --- | --- | --- |
+| [[FRIBDAQ]] | Core data‑acquisition framework. Modular tools assembled into applications. | 12.1 |
+| [[SpecTcl]] | C++ analysis framework with histogramming engine, viewer, and 1d/2d gates. | 7.0 |
+| [[DDAS]] | Digital Data Acquisition System built around XIA Pixie‑16 digitizers. | 12.1‑001 |
+| [[Rustogrammer]] | New histogramer in Rust — portable to Windows. | 0.3 |
+| [[CutiePie]] | Python/Qt displayer for SpecTcl. | 5.13 |
+
+## Get started
+
+- [[Tutorials]] — step‑by‑step walkthroughs
+- [[Reference]] — command reference and guides
+- [[Download]] — releases and container images
+- [[FAQ]] — frequently asked questions
+
+## Containerized FRIBDAQ
+
+Beginning with the deployment of Debian‑10 (buster) at the NSCL/FRIB, FRIBDAQ software is run within **Singularity** containers. These containers provide a zero‑overhead stable environment that is insulated from changes to the host system.
+
+See [[Containerized deployment]] for installation and extension instructions.
+
+## Presentations
+
+- `nscldaqtofribdaq.pdf` — Research Seminar, January 12, 2023
+
+## License
+
+The FRIBDAQ software is licensed for use by the MSU Board of Trustees under the [GNU Public License](http://www.gnu.org/licenses/gpl.txt). Other, open‑source software is re‑distributed with permission of the copyright owners.
