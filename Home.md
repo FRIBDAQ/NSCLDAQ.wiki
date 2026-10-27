@@ -24,4 +24,3 @@ Use the menu below to navigate to different sections:
 * [Building RUST servers](RustServerBuild)
 * [Copy ARIS/Transfer line information](save-sets)
 
-* [Test](Homepage)
